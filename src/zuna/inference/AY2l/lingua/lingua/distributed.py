@@ -356,6 +356,9 @@ def init_signal_handler(callable):
     """
     Handle signals sent by SLURM for time limit / pre-emption.
     """
+    if not hasattr(signal, "SIGUSR2"):  # not defined on Windows
+        logger.warning("SIGUSR2 is not available on this platform, signal handler not installed.")
+        return
     signal.signal(signal.SIGUSR2, callable)
     logger.warning("Signal handler installed.")
 
